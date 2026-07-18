@@ -9,7 +9,7 @@ export default function Media() {
         {/* Hero Section */}
         <section className="px-6 lg:px-12 py-12">
           <div className="container mx-auto max-w-4xl">
-            <h1 className="font-serif text-4xl lg:text-5xl font-medium mb-6">
+            <h1 className="site-heading text-4xl lg:text-5xl mb-6">
               Media
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
@@ -30,7 +30,7 @@ export default function Media() {
                 </div>
                 <div className="p-8 space-y-4">
                   <div className="space-y-2">
-                    <h3 className="text-2xl font-serif font-medium">YouTube</h3>
+                    <h3 className="site-heading text-2xl">YouTube</h3>
                     <p className="text-muted-foreground">
                       Explore our latest design projects, timelapse videos, and architectural
                       documentaries.
@@ -55,7 +55,7 @@ export default function Media() {
                 </div>
                 <div className="p-8 space-y-4">
                   <div className="space-y-2">
-                    <h3 className="text-2xl font-serif font-medium">Instagram</h3>
+                    <h3 className="site-heading text-2xl">Instagram</h3>
                     <p className="text-muted-foreground">
                       Visual stories of our projects, design process, and studio culture.
                     </p>
@@ -78,7 +78,7 @@ export default function Media() {
         {/* Call to Action */}
         <section className="px-6 lg:px-12 py-16 bg-muted/50 border-t border-border">
           <div className="container mx-auto max-w-4xl text-center">
-            <h2 className="font-serif text-2xl font-medium mb-4">
+            <h2 className="site-heading text-2xl mb-4">
               Stay Connected
             </h2>
             <p className="text-muted-foreground mb-8">

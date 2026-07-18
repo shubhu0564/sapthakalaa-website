@@ -29,7 +29,7 @@ export function SectionHeader({
           {overline}
         </span>
       )}
-      <h2 className="font-serif text-heading-1 text-balance">{title}</h2>
+      <h2 className="site-heading text-heading-1 text-balance">{title}</h2>
       {description && (
         <p className="mt-6 text-body-lg text-muted-foreground max-w-2xl">
           {description}

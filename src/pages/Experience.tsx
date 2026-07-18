@@ -71,7 +71,7 @@ const Experience = () => {
               <ScrollReveal>
                 <div className="flex items-center gap-3 mb-8">
                   <Briefcase className="w-5 h-5 text-accent" />
-                  <h2 className="font-serif text-heading-2">Professional Experience</h2>
+                  <h2 className="site-heading text-heading-2">Professional Experience</h2>
                 </div>
               </ScrollReveal>
 
@@ -83,7 +83,7 @@ const Experience = () => {
                       <span className="text-overline uppercase text-muted-foreground">
                         {exp.period}
                       </span>
-                      <h3 className="font-serif text-heading-3 mt-2">
+                      <h3 className="site-heading text-heading-3 mt-2">
                         {exp.title}
                       </h3>
                       <p className="text-accent font-medium mt-1">
@@ -103,7 +103,7 @@ const Experience = () => {
               <ScrollReveal>
                 <div className="flex items-center gap-3 mb-8">
                   <Trophy className="w-5 h-5 text-accent" />
-                  <h2 className="font-serif text-heading-2">Achievements</h2>
+                  <h2 className="site-heading text-heading-2">Achievements</h2>
                 </div>
               </ScrollReveal>
 
@@ -123,7 +123,7 @@ const Experience = () => {
                           <span className="text-overline uppercase text-muted-foreground">
                             {achievement.year}
                           </span>
-                          <h3 className="font-medium mt-1">
+                          <h3 className="site-heading mt-1">
                             {achievement.title}
                           </h3>
                           <p className="text-sm text-accent mt-1">
@@ -151,7 +151,7 @@ const Experience = () => {
               <span className="text-overline uppercase text-muted-foreground">
                 Professional Development
               </span>
-              <h2 className="font-serif text-heading-2 mt-4">
+              <h2 className="site-heading text-heading-2 mt-4">
                 Continuous Learning
               </h2>
               <div className="section-divider mt-8" />

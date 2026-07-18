@@ -22,7 +22,7 @@ const getBreadcrumbCategory = (category: string) => {
   }
 
   if (normalizedCategory.includes("research")) {
-    return "Research Paper";
+    return "Research & Publications";
   }
 
   return "Architecture";
@@ -57,7 +57,13 @@ const ProjectDetail = () => {
   const descriptionParagraphs = project?.description.split("\n\n").filter(Boolean) ?? [];
   const breadcrumbCategory = project ? getBreadcrumbCategory(project.category) : "Architecture";
   const breadcrumbHref = project ? getBreadcrumbHref(project.category) : "/projects/architecture";
-  const breadcrumbTitle = project ? `${project.title} at ${project.location.split(",")[0]}` : "";
+  const breadcrumbTitle = project
+    ? project.category.toLowerCase().includes("research")
+      ? project.title
+      : project.location
+        ? `${project.title} at ${project.location.split(",")[0]}`
+        : project.title
+    : "";
   const drawingsTrackRef = useRef<HTMLDivElement | null>(null);
   const autoScrollFrameRef = useRef<number | null>(null);
   const autoScrollDelayRef = useRef<number | null>(null);
@@ -170,7 +176,7 @@ const ProjectDetail = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen overflow-x-clip bg-white">
       <Navigation />
 
       <section className="pt-5 lg:pt-6">
@@ -186,11 +192,22 @@ const ProjectDetail = () => {
               </span>
             </p>
 
-            <h1 className="font-serif text-heading-1 text-left text-foreground">
-              {project.title}
-            </h1>
+          </div>
+        </div>
 
-            <div className="mt-6 border border-border bg-white p-6 sm:p-8">
+        <div className="mt-6 relative left-1/2 w-screen -translate-x-1/2">
+          <img
+            src={project.thumbnail}
+            alt={project.title}
+            className="h-[42vh] w-full object-cover sm:h-[56vh] lg:h-[72vh]"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <div className="mx-auto mt-8 max-w-7xl px-6 lg:px-12">
+          <div className="animate-fade-in max-w-5xl">
+            <div className="border border-border bg-white p-6 sm:p-8">
               <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
                 {infoItems.map((item) => (
                   <div key={item.label}>
@@ -236,7 +253,7 @@ const ProjectDetail = () => {
             {projectDrawings.length > 0 && (
               <section className="mt-14 relative left-1/2 w-screen -translate-x-1/2">
                 <div className="mx-auto max-w-7xl px-6 lg:px-12">
-                  <h2 className="font-serif text-heading-2 text-left text-foreground">Project Drawings</h2>
+                  <h2 className="site-heading text-heading-2 text-left text-foreground">Project Drawings</h2>
                 </div>
 
                 <div

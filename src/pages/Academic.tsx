@@ -9,7 +9,7 @@ export default function Academic() {
         {/* Hero Section */}
         <section className="px-6 lg:px-12 py-12">
           <div className="container mx-auto max-w-4xl">
-            <h1 className="font-serif text-4xl lg:text-5xl font-medium mb-6">
+            <h1 className="site-heading text-4xl lg:text-5xl mb-6">
               Academic
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
@@ -27,7 +27,7 @@ export default function Academic() {
               </div>
             </div>
 
-            <h2 className="font-serif text-3xl font-medium mb-4">
+            <h2 className="site-heading text-3xl mb-4">
               Academic Projects Coming Soon
             </h2>
 

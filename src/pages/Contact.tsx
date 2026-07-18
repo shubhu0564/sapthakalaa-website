@@ -142,12 +142,12 @@ const Contact = () => {
                         {item.href ? (
                           <a
                             href={item.href}
-                            className="font-serif text-heading-3 hover:text-accent transition-colors duration-300"
+                            className="site-heading text-heading-3 hover:text-accent transition-colors duration-300"
                           >
                             {item.value}
                           </a>
                         ) : (
-                          <span className="font-serif text-heading-3">
+                          <span className="site-heading text-heading-3">
                             {item.value}
                           </span>
                         )}
@@ -191,7 +191,7 @@ const Contact = () => {
 
               <ScrollReveal delay={300}>
                 <div className="mt-12 p-8 bg-card border border-border">
-                  <h3 className="font-serif text-heading-3 mb-4">
+                  <h3 className="site-heading text-heading-3 mb-4">
                     Open for Projects
                   </h3>
                   <p className="text-muted-foreground">

@@ -1,35 +1,33 @@
 import { Navigation } from "@/components/Navigation";
-import { Footer } from "@/components/Footer";
-import { ProjectCard } from "@/components/ProjectCard";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { projects } from "@/data/projects";
-import { useSearchParams } from "react-router-dom";
-import { useState } from "react";
+import { Link } from "react-router-dom";
+import { cn } from "@/lib/utils";
 
 const Projects = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const selectedCategory = searchParams.get("category");
-  const [activeCategory, setActiveCategory] = useState<string | null>(selectedCategory);
+  const getLayoutClass = (index: number) => {
+    switch (index % 4) {
+      case 0:
+        return "md:col-span-12";
+      case 1:
+        return "md:col-span-7";
+      case 2:
+        return "md:col-span-5";
+      default:
+        return "md:col-span-12";
+    }
+  };
 
-  const categories = [
-    { id: "all", label: "All Projects" },
-    { id: "archive", label: "Archive" },
-    { id: "urbanization", label: "Urbanization" },
-    { id: "landscape", label: "Landscape" },
-    { id: "conservation", label: "Conservation" },
-  ];
-
-  const filteredProjects =
-    activeCategory && activeCategory !== "all"
-      ? projects.filter((p) => p.category === activeCategory)
-      : projects;
-
-  const handleCategoryChange = (category: string | null) => {
-    setActiveCategory(category === "all" ? null : category);
-    if (category === "all" || !category) {
-      setSearchParams({});
-    } else {
-      setSearchParams({ category });
+  const getAspectClass = (index: number) => {
+    switch (index % 4) {
+      case 0:
+        return "aspect-[16/8] md:aspect-[21/8]";
+      case 1:
+        return "aspect-[4/5]";
+      case 2:
+        return "aspect-[4/5]";
+      default:
+        return "aspect-[16/8] md:aspect-[18/8]";
     }
   };
 
@@ -37,51 +35,48 @@ const Projects = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
 
-      {/* Category Filter */}
-      <section className="py-8 px-6 lg:px-12 border-b border-border">
-        <div className="container mx-auto">
-          <div className="flex flex-wrap gap-3">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => handleCategoryChange(cat.id === "all" ? null : cat.id)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                  (!activeCategory && cat.id === "all") || activeCategory === cat.id
-                    ? "bg-foreground text-background"
-                    : "bg-white border border-border hover:border-accent text-foreground"
-                }`}
-              >
-                {cat.label}
-              </button>
+      <main className="px-6 pb-section lg:px-12">
+        <section className="mx-auto max-w-7xl pt-10 md:pt-12">
+          <div className="grid grid-cols-1 gap-y-12 md:grid-cols-12 md:gap-x-6 md:gap-y-14 lg:gap-x-8 lg:gap-y-16">
+            {projects.map((project, index) => (
+              <ScrollReveal key={project.id} delay={index * 90} className={cn("md:col-span-12", getLayoutClass(index))}>
+                <Link to={`/projects/${project.id}`} aria-label={`Open ${project.title}`} className="group block">
+                  <article className="space-y-4 md:space-y-5">
+                    <div
+                      className={cn(
+                        "overflow-hidden bg-muted shadow-sm transition-shadow duration-500 group-hover:shadow-lg",
+                        getAspectClass(index)
+                      )}
+                    >
+                      <img
+                        src={project.images[0] ?? project.thumbnail}
+                        alt={project.title}
+                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        loading="lazy"
+                      />
+
+                      <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/75 via-black/30 to-transparent p-5 opacity-100 transition-all duration-500 ease-out md:p-8 md:opacity-0 md:translate-y-4 md:group-hover:opacity-100 md:group-hover:translate-y-0">
+                        <div className="max-w-3xl text-white">
+                          <p className="text-[0.68rem] uppercase tracking-[0.35em] text-white/70 md:text-[0.72rem]">
+                            {project.category}
+                          </p>
+                          <h2 className="mt-3 font-serif text-[1.45rem] leading-tight text-white md:text-[1.95rem] lg:text-[2.3rem]">
+                            {project.title}
+                          </h2>
+                          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-white/80 md:text-[0.95rem]">
+                            <span>{project.location}</span>
+                            <span>{project.year}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </Link>
+              </ScrollReveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Projects Grid */}
-      <section className="pb-section">
-        <div className="container mx-auto px-6 lg:px-12">
-          {filteredProjects.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-              {filteredProjects.map((project, index) => (
-                <ScrollReveal key={project.id} delay={index * 100}>
-                  <ProjectCard
-                    project={project}
-                    index={index}
-                    variant={project.id === "innovation-park" ? "featured" : "default"}
-                  />
-                </ScrollReveal>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-16">
-              <p className="text-muted-foreground">
-                No projects found in this category.
-              </p>
-            </div>
-          )}
-        </div>
-      </section>
+        </section>
+      </main>
     </div>
   );
 };

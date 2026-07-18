@@ -1,5 +1,6 @@
 import { Navigation } from "@/components/Navigation";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import portraitImage from "@/assets/Omkar.jpg.jpeg";
 
 const About = () => {
   return (
@@ -13,14 +14,14 @@ const About = () => {
             <div className="lg:col-span-5">
               <ScrollReveal>
                 <h1 className="font-serif text-[48px] font-medium leading-tight text-[#211911] sm:text-[52px] lg:text-[56px]">
-                  About Us
+                  About 
                 </h1>
               </ScrollReveal>
 
               <ScrollReveal className="mt-8">
                 <div className="aspect-[3/4] overflow-hidden bg-muted">
                   <img
-                    src="/portrait.jpg"
+                    src={portraitImage}
                     alt="Studio portrait"
                     className="h-full w-full object-cover"
                   />

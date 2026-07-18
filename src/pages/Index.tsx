@@ -52,7 +52,7 @@ const Index = () => {
           <img
             src={heroCenterImage}
             alt="Sapthakalaa"
-            className="h-auto max-w-[500px] object-contain sm:max-w-[560px] lg:max-w-[600px]"
+            className="h-auto max-w-[380px] object-contain sm:max-w-[430px] lg:max-w-[460px]"
           />
         </div>
 
@@ -67,22 +67,24 @@ const Index = () => {
       </section>
 
       {/* New Environmental Section Below Hero */}
-      <section
+      <Link
+        to="/about"
         id="environmental-section"
-        className="w-full"
+        aria-label="About Us"
+        className="group block w-full cursor-pointer"
         style={{ background: "#ffffff", backgroundColor: "#ffffff" }}
       >
-        <div className="mx-auto grid min-h-[320px] max-w-7xl items-center gap-6 px-6 py-10 sm:px-8 sm:py-12 lg:grid-cols-[1.6fr_0.95fr] lg:px-10 lg:py-14">
+        <div className="mx-auto grid min-h-[320px] max-w-7xl items-center gap-6 px-6 py-6 sm:px-8 sm:py-8 lg:grid-cols-[1.6fr_0.95fr] lg:px-10 lg:py-10">
           <div className="overflow-hidden">
             <img
               src={environmentalImage}
               alt="Environmental Design, Planning & Management"
-              className="h-[280px] w-full object-cover sm:h-[340px] lg:h-[420px]"
+              className="h-[280px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02] group-hover:opacity-95 sm:h-[340px] lg:h-[420px]"
             />
           </div>
           <div className="flex items-center justify-start">
             <div className="max-w-[30rem] text-left">
-              <h2 className="font-serif text-2xl font-bold leading-tight tracking-[-0.02em] text-[#211911] sm:text-3xl lg:text-[2rem]">
+              <h2 className="site-heading text-2xl sm:text-3xl lg:text-[2rem]">
                 Environmental Design, Planning & Management
               </h2>
               <p className="mt-5 text-base leading-7 text-[#211911] sm:text-[1rem] lg:text-[1.05rem]">
@@ -91,12 +93,12 @@ const Index = () => {
             </div>
           </div>
         </div>
-      </section>
+      </Link>
 
       {/* Editorial Sections */}
       <section id="homepage-sections" className="bg-white">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
-          <div className="space-y-10 sm:space-y-12 lg:space-y-14">
+          <div className="space-y-6 sm:space-y-8 lg:space-y-10">
             {editorialSections.map((section, index) => (
               <Link
                 key={section.title}
@@ -115,7 +117,7 @@ const Index = () => {
 
                   <div className="flex items-center">
                     <div className="max-w-[30rem]">
-                      <h3 className="font-serif text-2xl font-bold leading-tight tracking-[-0.02em] text-[#211911] sm:text-3xl lg:text-[2rem]">
+                      <h3 className="site-heading text-2xl sm:text-3xl lg:text-[2rem]">
                         {section.title}
                       </h3>
                       <p className="mt-4 text-base leading-7 text-[#211911] sm:text-[1rem] lg:text-[1.05rem]">

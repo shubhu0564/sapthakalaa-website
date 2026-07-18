@@ -10,7 +10,7 @@ export default function PracticePeople() {
         {/* Hero Section */}
         <section className="px-6 lg:px-12 py-12">
           <div className="container mx-auto max-w-4xl">
-            <h1 className="font-serif text-4xl lg:text-5xl font-medium mb-6">
+            <h1 className="site-heading text-4xl lg:text-5xl mb-6">
               Our People
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
@@ -34,7 +34,7 @@ export default function PracticePeople() {
         {/* Culture Section */}
         <section className="px-6 lg:px-12 py-16 bg-muted/50 border-t border-border">
           <div className="container mx-auto max-w-4xl">
-            <h2 className="font-serif text-2xl font-medium mb-8">Studio Culture</h2>
+            <h2 className="site-heading text-2xl mb-8">Studio Culture</h2>
             <div className="space-y-6">
               <p className="text-muted-foreground leading-relaxed">
                 We believe that the best design comes from diverse perspectives, collaborative
@@ -57,7 +57,7 @@ export default function PracticePeople() {
                   },
                 ].map((value) => (
                   <div key={value.title} className="text-center">
-                    <h3 className="font-medium text-foreground mb-2">{value.title}</h3>
+                    <h3 className="site-heading text-foreground mb-2">{value.title}</h3>
                     <p className="text-sm text-muted-foreground">{value.desc}</p>
                   </div>
                 ))}
@@ -69,7 +69,7 @@ export default function PracticePeople() {
         {/* Careers CTA */}
         <section className="px-6 lg:px-12 py-16 border-t border-border">
           <div className="container mx-auto max-w-4xl text-center">
-            <h2 className="font-serif text-2xl font-medium mb-4">Join Our Team</h2>
+            <h2 className="site-heading text-2xl mb-4">Join Our Team</h2>
             <p className="text-muted-foreground mb-8">
               We're always looking for talented architects, designers, and specialists who
               share our passion for thoughtful design.

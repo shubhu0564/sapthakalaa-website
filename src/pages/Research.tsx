@@ -24,7 +24,7 @@ export default function Research() {
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-muted-foreground">
                 Research
               </p>
-              <h1 className="font-serif text-4xl font-medium tracking-tight sm:text-5xl lg:text-6xl">
+              <h1 className="site-heading text-4xl sm:text-5xl lg:text-6xl">
                 Research
               </h1>
               <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
@@ -64,7 +64,7 @@ export default function Research() {
                     <p className="text-xs font-semibold uppercase tracking-[0.35em] text-muted-foreground">
                       Research Paper
                     </p>
-                    <h2 className="mt-3 font-serif text-3xl font-medium text-foreground sm:text-4xl">
+                    <h2 className="mt-3 site-heading text-3xl text-foreground sm:text-4xl">
                       {paper.title}
                     </h2>
                     <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">

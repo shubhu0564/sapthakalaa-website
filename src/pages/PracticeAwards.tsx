@@ -17,7 +17,7 @@ export default function PracticeAwards() {
         {/* Hero Section */}
         <section className="px-6 lg:px-12 py-12">
           <div className="container mx-auto max-w-4xl">
-            <h1 className="font-serif text-4xl lg:text-5xl font-medium mb-6">
+            <h1 className="site-heading text-4xl lg:text-5xl mb-6">
               Awards & Recognition
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
@@ -87,7 +87,7 @@ export default function PracticeAwards() {
                 { number: "5", label: "Countries" },
               ].map((stat) => (
                 <div key={stat.label}>
-                  <div className="font-serif text-4xl font-medium text-accent mb-2">
+                  <div className="site-heading text-4xl text-accent mb-2">
                     {stat.number}
                   </div>
                   <p className="text-muted-foreground">{stat.label}</p>

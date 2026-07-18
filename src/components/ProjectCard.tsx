@@ -41,7 +41,7 @@ export function ProjectCard({ project, index, variant = "default" }: ProjectCard
               <span className="text-overline uppercase opacity-80">
                 {project.category}
               </span>
-              <h3 className="font-serif text-heading-3 mt-2 text-white">
+              <h3 className="site-heading text-heading-3 mt-2 text-white">
                 {project.title}
               </h3>
               <p className="text-caption opacity-80 mt-1 text-white">
@@ -63,7 +63,7 @@ export function ProjectCard({ project, index, variant = "default" }: ProjectCard
               <span className="text-overline uppercase text-muted-foreground">
                 {project.category}
               </span>
-              <h3 className="font-serif text-heading-3 mt-1 group-hover:text-accent transition-colors duration-300">
+              <h3 className="site-heading text-heading-3 mt-1 group-hover:text-accent transition-colors duration-300">
                 {project.title}
               </h3>
               <p className="text-caption text-muted-foreground mt-1">

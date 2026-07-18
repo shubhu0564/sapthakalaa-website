@@ -9,7 +9,7 @@ export default function StudioArchive() {
         {/* Hero Section */}
         <section className="px-6 lg:px-12 py-12">
           <div className="container mx-auto max-w-4xl">
-            <h1 className="font-serif text-4xl lg:text-5xl font-medium mb-6">
+            <h1 className="site-heading text-4xl lg:text-5xl mb-6">
               Studio Archive
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
@@ -31,7 +31,7 @@ export default function StudioArchive() {
                 />
               </div>
               <div className="flex flex-col justify-center">
-                <h3 className="font-serif text-2xl font-medium mb-4">Early Studio Works</h3>
+                <h3 className="site-heading text-2xl mb-4">Early Studio Works</h3>
                 <p className="text-muted-foreground mb-4">
                   From 2015 to 2018, the studio focused on foundational projects that
                   established our design principles. These works demonstrate our commitment
@@ -59,7 +59,7 @@ export default function StudioArchive() {
             </div>
 
             <div className="bg-muted/50 p-8 rounded-lg">
-              <h3 className="font-serif text-xl font-medium mb-4">Project Categories</h3>
+              <h3 className="site-heading text-xl mb-4">Project Categories</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {[
                   {

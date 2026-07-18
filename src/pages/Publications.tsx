@@ -19,7 +19,7 @@ export default function Publications() {
         {/* Hero Section */}
         <section className="px-6 lg:px-12 py-12">
           <div className="container mx-auto max-w-4xl">
-            <h1 className="font-serif text-4xl lg:text-5xl font-medium mb-6">
+            <h1 className="site-heading text-4xl lg:text-5xl mb-6">
               Publications
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">

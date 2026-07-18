@@ -56,7 +56,7 @@ export default function StudioProjectManagement() {
         {/* Hero Section */}
         <section className="px-6 lg:px-12 py-12">
           <div className="container mx-auto max-w-4xl">
-            <h1 className="font-serif text-4xl lg:text-5xl font-medium mb-6">
+            <h1 className="site-heading text-4xl lg:text-5xl mb-6">
               Project Management
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
@@ -69,13 +69,13 @@ export default function StudioProjectManagement() {
         {/* Workflow Section */}
         <section className="px-6 lg:px-12 py-16">
           <div className="container mx-auto max-w-4xl">
-            <h2 className="font-serif text-2xl font-medium mb-12">Design & Delivery Process</h2>
+            <h2 className="site-heading text-2xl mb-12">Design & Delivery Process</h2>
             <div className="space-y-8">
               {stages.map((stage, index) => (
                 <div key={stage.number}>
                   <div className="flex gap-6 md:gap-8">
                     <div className="flex flex-col items-center">
-                      <div className="w-16 h-16 rounded-full bg-accent/10 border-2 border-accent flex items-center justify-center font-serif text-xl font-medium text-accent">
+                      <div className="w-16 h-16 rounded-full bg-accent/10 border-2 border-accent flex items-center justify-center site-heading text-xl text-accent">
                         {stage.number}
                       </div>
                       {index < stages.length - 1 && (
@@ -83,7 +83,7 @@ export default function StudioProjectManagement() {
                       )}
                     </div>
                     <div className="flex-1 pt-2">
-                      <h3 className="font-serif text-xl font-medium mb-2">{stage.title}</h3>
+                      <h3 className="site-heading text-xl mb-2">{stage.title}</h3>
                       <p className="text-muted-foreground mb-4">{stage.description}</p>
                       <div className="space-y-2">
                         {stage.activities.map((activity) => (
@@ -104,7 +104,7 @@ export default function StudioProjectManagement() {
         {/* Process Diagrams */}
         <section className="px-6 lg:px-12 py-16 bg-muted/50 border-t border-border">
           <div className="container mx-auto max-w-4xl">
-            <h2 className="font-serif text-2xl font-medium mb-8">Key Principles</h2>
+            <h2 className="site-heading text-2xl mb-8">Key Principles</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[
                 {

@@ -48,7 +48,7 @@ export default function StudioLibrary() {
         {/* Hero Section */}
         <section className="px-6 lg:px-12 py-12">
           <div className="container mx-auto max-w-4xl">
-            <h1 className="font-serif text-4xl lg:text-5xl font-medium mb-6">
+            <h1 className="site-heading text-4xl lg:text-5xl mb-6">
               Studio Library
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
@@ -69,7 +69,7 @@ export default function StudioLibrary() {
                 >
                   <div className="flex items-center gap-3 mb-6">
                     <BookOpen className="text-accent" size={24} />
-                    <h3 className="font-serif text-xl font-medium">{section.category}</h3>
+                    <h3 className="site-heading text-xl">{section.category}</h3>
                   </div>
                   <ul className="space-y-3">
                     {section.items.map((item) => (
@@ -89,7 +89,7 @@ export default function StudioLibrary() {
         <section className="px-6 lg:px-12 py-16 bg-muted/50 border-t border-border">
           <div className="container mx-auto max-w-4xl text-center">
             <BookMarked className="text-accent mx-auto mb-6" size={48} />
-            <h2 className="font-serif text-2xl font-medium mb-4">
+            <h2 className="site-heading text-2xl mb-4">
               Knowledge Shapes Design
             </h2>
             <p className="text-muted-foreground mb-8">
