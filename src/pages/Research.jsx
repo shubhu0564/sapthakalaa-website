@@ -1,18 +1,136 @@
-import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-import { Navigation } from "@/components/Navigation";
-import { researchPapers } from "@/data/research";
-import { Download, ExternalLink } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, BookOpen, FileText, Mail, PlayCircle } from "lucide-react";
+
+import { Navigation } from "@/components/Navigation";
+import { Footer } from "@/components/Footer";
+
+const categories = [
+  {
+    id: "papers",
+    title: "Papers",
+    description: "Research papers and written work by Sapthakalaa.",
+    href: "/research/papers",
+    icon: FileText,
+    action: "View papers",
+  },
+  {
+    id: "books",
+    title: "Books",
+    description: "Books and long-form publications related to architecture and urbanism.",
+    href: "/research/books",
+    icon: BookOpen,
+    action: "View books",
+  },
+  {
+    id: "newsletter",
+    title: "Newsletter",
+    description: "Studio news and research updates.",
+    icon: Mail,
+    comingSoon: true,
+  },
+  {
+    id: "video",
+    title: "Video",
+    description: "Talks, lectures and conversations from the studio.",
+    icon: PlayCircle,
+    comingSoon: true,
+  },
+];
+
 export default function Research() {
-    const [selectedCategory, setSelectedCategory] = useState(null);
-    const paper = researchPapers[0];
-    const categories = [
-        { id: null, label: "All Research" },
-        { id: "thesis", label: "Thesis Work" },
-        { id: "study", label: "Design Studies" },
-        { id: "paper", label: "Papers" },
-    ];
-    return (_jsxs("div", { className: "min-h-screen bg-background", children: [_jsx(Navigation, {}), _jsx("main", { className: "pt-24 lg:pt-32", children: _jsx("section", { className: "px-6 py-10 sm:py-14 lg:px-12 lg:py-16", children: _jsxs("div", { className: "mx-auto flex max-w-6xl flex-col gap-8 lg:gap-10", children: [_jsxs("div", { className: "max-w-3xl", children: [_jsx("p", { className: "mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-muted-foreground", children: "Research" }), _jsx("h1", { className: "site-heading text-4xl sm:text-5xl lg:text-6xl", children: "Research" }), _jsx("p", { className: "mt-4 text-base leading-7 text-muted-foreground sm:text-lg", children: "Explore the studio\u2019s research work, publications, and academic investigations." })] }), _jsx("div", { className: "flex flex-wrap gap-3", children: categories.map((category) => (_jsx("button", { type: "button", onClick: () => setSelectedCategory(category.id), className: `rounded-full border px-4 py-2 text-sm font-medium transition-colors ${selectedCategory === category.id
-                                        ? "border-foreground bg-foreground text-background"
-                                        : "border-border bg-background text-foreground hover:border-foreground/30"}`, children: category.label }, category.label))) }), selectedCategory === "paper" && paper ? (_jsxs("div", { className: "overflow-hidden rounded-[2rem] border border-border bg-white p-4 shadow-[0_20px_70px_-30px_rgba(15,23,42,0.25)] sm:p-6 lg:p-8", children: [_jsx("div", { className: "overflow-hidden rounded-[1.5rem] border border-border bg-muted/20", children: _jsx("iframe", { src: paper.pdfUrl, title: `${paper.title} PDF`, className: "h-[60vh] min-h-[420px] w-full md:h-[70vh] lg:h-[78vh]" }) }), _jsxs("div", { className: "mt-8 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between", children: [_jsxs("div", { className: "max-w-3xl", children: [_jsx("p", { className: "text-xs font-semibold uppercase tracking-[0.35em] text-muted-foreground", children: "Research Paper" }), _jsx("h2", { className: "mt-3 site-heading text-3xl text-foreground sm:text-4xl", children: paper.title }), _jsxs("div", { className: "mt-6 flex flex-wrap items-center gap-4 text-sm text-muted-foreground", children: [_jsxs("span", { className: "font-medium text-foreground", children: ["Author: ", paper.author] }), _jsx("span", { children: "\u2022" }), _jsxs("span", { children: ["Year: ", paper.year] })] }), _jsx("p", { className: "mt-6 max-w-2xl text-base leading-8 text-muted-foreground", children: paper.description })] }), _jsx("div", { className: "flex flex-col gap-3 sm:flex-row lg:flex-col", children: paper.pdfUrl && (_jsxs(_Fragment, { children: [_jsxs("a", { href: paper.pdfUrl, target: "_blank", rel: "noopener noreferrer", className: "inline-flex items-center justify-center gap-2 rounded-full border border-foreground/15 bg-background px-5 py-3 text-sm font-medium text-foreground transition hover:border-foreground hover:bg-foreground hover:text-background", children: [_jsx(ExternalLink, { size: 16 }), "View PDF"] }), _jsxs("a", { href: paper.pdfUrl, download: true, className: "inline-flex items-center justify-center gap-2 rounded-full border border-foreground/15 bg-background px-5 py-3 text-sm font-medium text-foreground transition hover:border-foreground hover:bg-foreground hover:text-background", children: [_jsx(Download, { size: 16 }), "Download PDF"] })] })) })] })] })) : selectedCategory && selectedCategory !== "paper" ? (_jsx("div", { className: "rounded-[2rem] border border-dashed border-border bg-muted/20 px-8 py-16 text-center text-muted-foreground", children: "No research items are available in this category yet." })) : (_jsx("div", { className: "rounded-[2rem] border border-dashed border-border bg-muted/20 px-8 py-16 text-center text-muted-foreground", children: "Select a category to view the available research work." }))] }) }) })] }));
+  const [activeCategory, setActiveCategory] = useState("papers");
+
+  const selectedCategory =
+    categories.find((category) => category.id === activeCategory) || categories[0];
+
+  const Icon = selectedCategory.icon;
+
+  return (
+    <div className="min-h-screen bg-white text-[#211911]">
+      <Navigation />
+
+      <main>
+        {/* INTRODUCTION */}
+        <section className="px-6 pb-12 pt-12 sm:px-10 lg:px-16 lg:pt-16">
+          <div className="mx-auto max-w-7xl">
+            <h1 className="font-serif text-4xl leading-tight sm:text-5xl lg:text-6xl">
+              Research & Publications
+            </h1>
+
+            <p className="mt-6 max-w-3xl text-base leading-8 text-gray-600 sm:text-lg">
+              At Sapthakalaa, research extends beyond documentation to become
+              a tool for understanding places and shaping their future.
+              Through interdisciplinary inquiry and knowledge-sharing, we
+              explore architecture, urbanism, culture, ecology and
+              environmental resilience.
+            </p>
+          </div>
+        </section>
+
+        {/* CATEGORY NAVIGATION */}
+        <section className="border-y border-gray-200 px-6 py-5 sm:px-10 lg:px-16">
+          <div className="mx-auto flex max-w-7xl flex-wrap gap-3">
+            {categories.map((category) => {
+              const isActive = activeCategory === category.id;
+
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  onClick={() => setActiveCategory(category.id)}
+                  aria-pressed={isActive}
+                  className={`border px-5 py-2.5 text-sm transition-colors ${
+                    isActive
+                      ? "border-[#211911] bg-[#211911] text-white"
+                      : "border-gray-300 bg-white text-gray-700 hover:border-[#211911]"
+                  }`}
+                >
+                  {category.title}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* SELECTED CATEGORY */}
+        <section className="px-6 py-14 sm:px-10 sm:py-16 lg:px-16">
+          <div className="mx-auto max-w-7xl">
+            <article className="max-w-3xl border border-gray-200 p-7 sm:p-9">
+              <div className="mb-10 flex items-center justify-between">
+                <span className="text-xs tracking-[0.2em] text-gray-400">
+                  {String(categories.findIndex((item) => item.id === activeCategory) + 1).padStart(2, "0")}
+                </span>
+                <Icon size={25} strokeWidth={1.4} className="text-[#8E8465]" />
+              </div>
+
+              <h2 className="font-serif text-3xl sm:text-4xl">
+                {selectedCategory.title}
+              </h2>
+
+              <p className="mt-4 max-w-xl text-sm leading-7 text-gray-600">
+                {selectedCategory.description}
+              </p>
+
+              {selectedCategory.comingSoon ? (
+                <span className="mt-8 inline-flex border border-gray-300 px-4 py-2 text-xs uppercase tracking-[0.16em] text-gray-500">
+                  Coming Soon
+                </span>
+              ) : (
+                <Link
+                  to={selectedCategory.href}
+                  className="mt-8 inline-flex w-fit items-center gap-2 border-b border-[#A79C73] pb-1 text-sm text-[#211911] transition hover:gap-3"
+                >
+                  {selectedCategory.action}
+                  <ArrowUpRight size={16} />
+                </Link>
+              )}
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
 }

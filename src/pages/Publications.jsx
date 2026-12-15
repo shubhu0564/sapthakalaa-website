@@ -1,21 +1,67 @@
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Navigation } from "@/components/Navigation";
-import { PublicationCard } from "@/components/PublicationCard";
-import { publications } from "@/data/publications";
-import { useState } from "react";
+import { Footer } from "@/components/Footer";
+import { researchPapers } from "@/data/research";
+import { Download, ExternalLink } from "lucide-react";
+
 export default function Publications() {
-    const [selectedType, setSelectedType] = useState(null);
-    const filteredPublications = selectedType
-        ? publications.filter((p) => p.type === selectedType)
-        : publications;
-    const types = ["journal", "conference", "article"];
-    return (_jsxs("div", { className: "min-h-screen bg-background", children: [_jsx(Navigation, {}), _jsxs("main", { className: "pt-32", children: [_jsx("section", { className: "px-6 lg:px-12 py-12", children: _jsxs("div", { className: "container mx-auto max-w-4xl", children: [_jsx("h1", { className: "site-heading text-4xl lg:text-5xl mb-6", children: "Publications" }), _jsx("p", { className: "text-lg text-muted-foreground leading-relaxed", children: "Our published works appear in leading journals, conferences, and design publications. We contribute to the broader discourse on architecture, urbanism, and sustainability." })] }) }), _jsx("section", { className: "px-6 lg:px-12 py-8 border-t border-border bg-muted/30", children: _jsx("div", { className: "container mx-auto max-w-4xl", children: _jsxs("div", { className: "flex flex-wrap gap-4", children: [_jsx("button", { onClick: () => setSelectedType(null), className: `px-4 py-2 rounded-full text-sm font-medium transition-colors ${selectedType === null
-                                            ? "bg-foreground text-background"
-                                            : "bg-white border border-border hover:border-accent"}`, children: "All Publications" }), types.map((type) => (_jsx("button", { onClick: () => setSelectedType(type), className: `px-4 py-2 rounded-full text-sm font-medium transition-colors capitalize ${selectedType === type
-                                            ? "bg-foreground text-background"
-                                            : "bg-white border border-border hover:border-accent"}`, children: type === "journal"
-                                            ? "Journals"
-                                            : type === "conference"
-                                                ? "Conferences"
-                                                : "Articles" }, type)))] }) }) }), _jsx("section", { className: "px-6 lg:px-12 py-16", children: _jsx("div", { className: "container mx-auto max-w-4xl", children: _jsx("div", { className: "space-y-4", children: filteredPublications.length > 0 ? (filteredPublications.map((publication) => (_jsx(PublicationCard, { publication: publication }, publication.id)))) : (_jsx("div", { className: "text-center py-16", children: _jsx("p", { className: "text-muted-foreground", children: "No publications found in this category." }) })) }) }) })] })] }));
+  return (
+    <div className="flex min-h-screen flex-col bg-white">
+      <Navigation />
+      <main className="flex-1">
+        <section className="px-5 pb-12 pt-6 sm:px-8 sm:pb-16 sm:pt-8 lg:px-12 lg:pt-10">
+          <div className="mx-auto max-w-6xl">
+            <div className="mb-8">
+              <p className="mb-3 text-xs uppercase tracking-[0.3em] text-gray-500">
+                RESEARCH & PUBLICATIONS / PAPERS
+              </p>
+              <h1 className="font-serif text-4xl text-[#211911] sm:text-5xl">Papers</h1>
+            </div>
+
+            {researchPapers?.length > 0 ? (
+              <div className="space-y-12">
+                {researchPapers.map((paper, index) => (
+                  <article key={paper.id ?? `${paper.title}-${index}`} className="overflow-hidden border border-gray-200 bg-white p-4 sm:p-6 lg:p-8">
+                    {paper.pdfUrl && (
+                      <div className="overflow-hidden border border-gray-200">
+                        <iframe
+                          src={paper.pdfUrl}
+                          title={`${paper.title || "Research paper"} PDF`}
+                          className="h-[65vh] min-h-[450px] w-full lg:h-[78vh]"
+                        />
+                      </div>
+                    )}
+
+                    <div className={paper.pdfUrl ? "mt-7" : ""}>
+                      <p className="text-xs uppercase tracking-[0.25em] text-gray-500">Research Paper</p>
+                      <h2 className="mt-3 font-serif text-2xl text-[#211911] sm:text-3xl">{paper.title}</h2>
+                      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-500">
+                        {paper.author && <span>Author: {paper.author}</span>}
+                        {paper.year && <span>Year: {paper.year}</span>}
+                      </div>
+                      {paper.description && (
+                        <p className="mt-5 max-w-3xl text-base leading-8 text-gray-600">{paper.description}</p>
+                      )}
+                      {paper.pdfUrl && (
+                        <div className="mt-6 flex flex-wrap gap-3">
+                          <a href={paper.pdfUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-5 py-3 text-sm transition hover:bg-black hover:text-white">
+                            <ExternalLink size={16} /> View PDF
+                          </a>
+                          <a href={paper.pdfUrl} download className="inline-flex items-center gap-2 rounded-full border border-gray-300 px-5 py-3 text-sm transition hover:bg-black hover:text-white">
+                            <Download size={16} /> Download PDF
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <p className="py-16 text-center text-gray-500">No research papers are available yet.</p>
+            )}
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
 }

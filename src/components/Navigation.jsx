@@ -1,326 +1,592 @@
-import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-import { useState, useEffect, useMemo, useCallback, useRef } from "react";
+
+import { useState, useEffect, useMemo } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, Menu, X, Search } from "lucide-react";
+import {
+  Menu,
+  X,
+  Search,
+  Linkedin,
+  Instagram,
+  Youtube,
+  Mail,
+} from "lucide-react";
+
 import { cn } from "@/lib/utils";
 import { BRAND } from "@/lib/brand";
-import logo from "@/assets/saptha..jpg";
+import logo from "@/assets/sapthakalaa-logo.jpg";
 import { projects } from "@/data/projects";
 import { researchPapers } from "@/data/research";
-const navItems = [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
-    { label: "Architecture", href: "/projects" },
-    { label: "Research & Publication", href: "/research" },
-    { label: "Studio Library", href: "/studio/library" },
-    { label: "Studio Archive", href: "/studio/archive" },
-    { label: "Contact", href: "/contact" },
-];
+
+/* NAVIGATION IN REQUIRED ORDER */
 const navigationSections = [
-    {
-        id: "about",
-        label: "About Us",
-        href: "/about",
-        image: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=80",
-    },
-    {
-        id: "projects",
-        label: "Projects",
-        href: "/projects",
-        image: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=80",
-        items: [
-            { label: "Architecture", href: "/projects/architecture" },
-            { label: "Urbanism", href: "/projects/urbanism" },
-            { label: "Landscape", href: "/projects/landscape" },
-            { label: "Conservation", href: "/projects/conservation" },
-        ],
-    },
-    {
-        id: "research",
-        label: "Research & Publication",
-        href: "/research",
-        image: "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80",
-        items: [
-            { label: "Papers", href: "/research/papers" },
-            { label: "Books", href: "/research/books" },
-            { label: "Video", href: "/research/videos" },
-        ],
-    },
-    {
-        id: "studio",
-        label: "Studio",
-        href: "/studio/archive",
-        image: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=1200&q=80",
-        items: [
-            { label: "Archive", href: "/studio/archive" },
-            { label: "Communication", href: "/studio/communication" },
-            { label: "Photography", href: "/studio/photography" },
-            { label: "Model Making", href: "/studio/model-making" },
-            { label: "Sketches", href: "/studio/sketches" },
-        ],
-    },
-    {
-        id: "practice",
-        label: "Practice",
-        href: "/practice/people",
-        image: "https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1200&q=80",
-        items: [
-            { label: "People", href: "/practice/people" },
-            { label: "Achievement", href: "/practice/achievements" },
-            { label: "Career", href: "/practice/careers" },
-            { label: "Contact", href: "/contact" },
-        ],
-    },
+  {
+    id: "about",
+    label: "About Us",
+    href: "/about",
+    direct: true,
+  },
+  {
+    id: "projects",
+    label: "Projects",
+    items: [
+      { label: "Architecture", href: "/projects/architecture" },
+      { label: "Urbanism", href: "/projects/urbanism" },
+    ],
+  },
+  {
+    id: "research",
+    label: "Research & Publications",
+    items: [
+      { label: "Papers", href: "/research/papers" },
+      { label: "Books", comingSoon: true },
+      { label: "Newsletter", comingSoon: true },
+      { label: "Video", comingSoon: true },
+    ],
+  },
+  {
+    id: "studio",
+    label: "Studio",
+    items: [
+      { label: "Sustainability", comingSoon: true },
+      { label: "Archive", href: "/studio/archive" },
+      { label: "Model Making", href: "/studio/model-making" },
+      { label: "Photography", href: "/studio/photography" },
+      { label: "Sketches", href: "/studio/sketches" },
+      { label: "Library", href: "/studio/library" },
+    ],
+  },
+  {
+    id: "practice",
+    label: "Practice",
+    items: [
+      { label: "People", href: "/practice/people" },
+      { label: "Achievement", href: "/practice/achievements" },
+      { label: "Outreach", href: "/practice/outreach" },
+      { label: "Career", href: "/practice/careers" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
 ];
-const studioLibraryItems = [
-    {
-        id: "library-01",
-        title: "Patterns in Architecture",
-        subtitle: "Design Books",
-        href: "/studio/library",
-        category: "Studio Library",
-        description: "A curated collection of architecture books and references.",
-    },
-    {
-        id: "library-02",
-        title: "Indian Architecture: Climate and Design",
-        subtitle: "Reference Materials",
-        href: "/studio/library",
-        category: "Studio Library",
-        description: "Technical resources for climate-responsive architectural design.",
-    },
-    {
-        id: "library-03",
-        title: "Landscape Design Principles",
-        subtitle: "Reference Materials",
-        href: "/studio/library",
-        category: "Studio Library",
-        description: "Architectural research focused on landscape and urban ecology.",
-    },
+
+/* SOCIAL LINKS */
+const socialLinks = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/sapthakalaa/",
+    icon: Linkedin,
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/sapthakalaa/",
+    icon: Instagram,
+  },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/channel/UC5ahbS6HcySAQgvpaBWK4mA",
+    icon: Youtube,
+  },
+  {
+    label: "Email",
+    href: "mailto:connect.sapthakalaa@gmail.com",
+    icon: Mail,
+  },
 ];
-const studioArchiveItems = [
-    {
-        id: "archive-01",
-        title: "Early Studio Works",
-        subtitle: "Studio Archive",
-        href: "/studio/archive",
-        category: "Studio Archive",
-        description: "Historical projects that shaped the studio's design philosophy.",
-    },
-    {
-        id: "archive-02",
-        title: "Heritage Conservation Studies",
-        subtitle: "Studio Archive",
-        href: "/studio/archive",
-        category: "Studio Archive",
-        description: "Conservation research and documentation from early studio work.",
-    },
-];
+
 export function Navigation() {
-    const [isOpen, setIsOpen] = useState(false);
-    const [searchOpen, setSearchOpen] = useState(false);
-    const [searchQuery, setSearchQuery] = useState("");
-    const [isScrolled, setIsScrolled] = useState(false);
-    const [activeSection, setActiveSection] = useState("");
-    const [hoveredSection, setHoveredSection] = useState("");
-    const [isDesktop, setIsDesktop] = useState(() => window.innerWidth >= 768);
-    const hoverCloseTimerRef = useRef(null);
-    const location = useLocation();
-    const navigate = useNavigate();
-    const searchIndex = useMemo(() => {
-        const pageItems = navItems.map((item) => ({
-            id: item.href,
-            title: item.label,
-            subtitle: "Page",
-            href: item.href,
-            category: "Navigation",
-            description: `Open the ${item.label} page`,
-        }));
-        const projectItems = projects.map((project) => ({
-            id: project.id,
-            title: project.title,
-            subtitle: project.subtitle,
-            href: `/projects/${project.id}`,
-            category: "Architecture",
-            description: project.description,
-        }));
-        const researchItems = researchPapers.map((paper) => ({
-            id: paper.id,
-            title: paper.title,
-            subtitle: paper.category === "paper"
-                ? "Research Paper"
-                : paper.category === "thesis"
-                    ? "Thesis"
-                    : "Design Study",
-            href: "/research",
-            category: "Research",
-            description: paper.description,
-        }));
-        return [
-            ...pageItems,
-            ...projectItems,
-            ...researchItems,
-            ...studioLibraryItems,
-            ...studioArchiveItems,
-        ];
-    }, []);
-    const filteredResults = useMemo(() => {
-        const query = searchQuery.trim().toLowerCase();
-        if (!query) {
-            return searchIndex;
-        }
-        return searchIndex.filter((item) => [item.title, item.subtitle, item.category, item.description].some((field) => field.toLowerCase().includes(query)));
-    }, [searchIndex, searchQuery]);
-    const featuredSection = navigationSections.find((section) => section.id === (activeSection || hoveredSection || "projects")) ||
-        navigationSections[0];
-    const handleSearchSubmit = (e) => {
-        e.preventDefault();
-        if (!searchQuery.trim()) {
-            setSearchOpen(true);
-            return;
-        }
-        if (filteredResults.length === 1) {
-            navigate(filteredResults[0].href);
-            setSearchOpen(false);
-            setIsOpen(false);
-            setSearchQuery("");
-            return;
-        }
-        setSearchOpen(true);
+  const [isOpen, setIsOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeSection, setActiveSection] = useState("projects");
+  const [comingSoonItem, setComingSoonItem] = useState("");
+
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  /* SEARCH INDEX */
+  const searchIndex = useMemo(() => {
+    const sectionItems = navigationSections.flatMap((section) => [
+      ...(section.direct
+        ? [
+            {
+              id: section.id,
+              title: section.label,
+              href: section.href,
+            },
+          ]
+        : []),
+
+      ...(section.items || [])
+        .filter((item) => item.href)
+        .map((item) => ({
+          id: `${section.id}-${item.label}`,
+          title: item.label,
+          href: item.href,
+        })),
+    ]);
+
+    const projectItems = projects.map((project) => ({
+      id: project.id,
+      title: project.title,
+      href: `/projects/${project.id}`,
+    }));
+
+    const paperItems = researchPapers.map((paper) => ({
+      id: paper.id,
+      title: paper.title,
+      href: "/research/papers",
+    }));
+
+    return [...sectionItems, ...projectItems, ...paperItems];
+  }, []);
+
+  const filteredResults = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    if (!query) return [];
+
+    return searchIndex.filter((item) =>
+      item.title.toLowerCase().includes(query)
+    );
+  }, [searchIndex, searchQuery]);
+
+  const activeSectionData = navigationSections.find(
+    (section) => section.id === activeSection
+  );
+
+  /* MENU FUNCTIONS */
+  const openMenu = () => {
+    if (!isOpen) {
+      setActiveSection("projects");
+      setComingSoonItem("");
+    }
+
+    setIsOpen((previous) => !previous);
+  };
+
+  const closeMenu = () => {
+    setIsOpen(false);
+    setComingSoonItem("");
+  };
+
+  const handleNavigate = (href) => {
+    navigate(href);
+    closeMenu();
+    setSearchOpen(false);
+    setSearchQuery("");
+  };
+
+  const handleSectionClick = (section) => {
+    if (section.direct) {
+      handleNavigate(section.href);
+      return;
+    }
+
+    setActiveSection((current) =>
+      current === section.id ? "" : section.id
+    );
+
+    setComingSoonItem("");
+  };
+
+  const handleSubmenuClick = (item) => {
+    if (item.comingSoon) {
+      setComingSoonItem(item.label);
+      return;
+    }
+
+    if (item.href) {
+      handleNavigate(item.href);
+    }
+  };
+
+  const handleSearchSubmit = (event) => {
+    event.preventDefault();
+
+    if (filteredResults.length > 0) {
+      handleNavigate(filteredResults[0].href);
+    }
+  };
+
+  /* CLOSE MENU WHEN ROUTE CHANGES */
+  useEffect(() => {
+    setIsOpen(false);
+    setComingSoonItem("");
+    setSearchOpen(false);
+  }, [location.pathname]);
+
+  /* PREVENT BACKGROUND SCROLL */
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
     };
-    const isPathActive = useCallback((href) => {
-        if (href === "/") {
-            return location.pathname === "/";
-        }
-        return location.pathname === href || location.pathname.startsWith(`${href}/`);
-    }, [location.pathname]);
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 50);
-        };
-        handleScroll();
-        window.addEventListener("scroll", handleScroll, { passive: true });
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
-    useEffect(() => {
-        const handleResize = () => {
-            setIsDesktop(window.innerWidth >= 768);
-        };
-        handleResize();
-        window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
-    }, []);
-    useEffect(() => {
-        setIsOpen(false);
-    }, [location]);
-    useEffect(() => {
-        if (!isOpen) {
-            document.body.style.overflow = "";
-            return;
-        }
-        document.body.style.overflow = "hidden";
-        return () => {
-            document.body.style.overflow = "";
-        };
-    }, [isOpen]);
-    useEffect(() => {
-        if (!isOpen) {
-            return;
-        }
-        const matchedSection = navigationSections.find((section) => section.items?.some((item) => isPathActive(item.href)));
-        if (matchedSection) {
-            setActiveSection(matchedSection.id);
-            setHoveredSection("");
-        }
-        else {
-            setActiveSection("");
-            setHoveredSection("");
-        }
-    }, [isOpen, location.pathname, isPathActive]);
-    useEffect(() => {
-        if (!isOpen) {
-            setActiveSection("");
-            setHoveredSection("");
-        }
-    }, [isOpen]);
-    const toggleSection = (sectionId) => {
-        setActiveSection((current) => (current === sectionId ? "" : sectionId));
-        setHoveredSection("");
-    };
-    const handleSectionMouseEnter = (sectionId) => {
-        if (isDesktop) {
-            if (hoverCloseTimerRef.current) {
-                window.clearTimeout(hoverCloseTimerRef.current);
-                hoverCloseTimerRef.current = null;
-            }
-            setHoveredSection(sectionId);
-        }
-    };
-    const handleSectionMouseLeave = () => {
-        if (isDesktop) {
-            if (hoverCloseTimerRef.current) {
-                window.clearTimeout(hoverCloseTimerRef.current);
-            }
-            hoverCloseTimerRef.current = window.setTimeout(() => {
-                setHoveredSection("");
-                hoverCloseTimerRef.current = null;
-            }, 900);
-        }
-    };
-    const handleSectionSubmenuEnter = (sectionId) => {
-        if (!isDesktop)
-            return;
-        if (hoverCloseTimerRef.current) {
-            window.clearTimeout(hoverCloseTimerRef.current);
-            hoverCloseTimerRef.current = null;
-        }
-        setHoveredSection(sectionId);
-    };
-    const handleSectionSubmenuLeave = () => {
-        if (!isDesktop)
-            return;
-        if (hoverCloseTimerRef.current) {
-            window.clearTimeout(hoverCloseTimerRef.current);
-        }
-        hoverCloseTimerRef.current = window.setTimeout(() => {
-            setHoveredSection("");
-            hoverCloseTimerRef.current = null;
-        }, 900);
-    };
-    const handleItemNavigate = (href) => {
-        navigate(href);
-        setIsOpen(false);
-        setSearchOpen(false);
-        setSearchQuery("");
-        setActiveSection("");
-        setHoveredSection("");
-    };
-    const handleLogoClick = (event) => {
-        setIsOpen(false);
-        setSearchOpen(false);
-        setSearchQuery("");
-        setActiveSection("");
-        setHoveredSection("");
-        if (location.pathname === "/") {
-            event.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-    };
-    return (_jsxs(_Fragment, { children: [_jsxs("header", { className: cn("fixed top-0 left-0 right-0 z-50 bg-[#FFFFFF] border-none transition-shadow duration-300 ease-out", isScrolled ? "shadow-sm" : "shadow-none"), children: [_jsx("nav", { className: "container mx-auto px-6 lg:px-12 border-none", children: _jsxs("div", { className: "flex items-center justify-between h-16 lg:h-20", children: [_jsxs(Link, { to: "/", onClick: handleLogoClick, className: "flex items-center gap-3 hover:opacity-80 transition-opacity duration-300", children: [_jsx("img", { src: logo, alt: `${BRAND.name} logo`, className: "h-6 w-6 lg:h-8 lg:w-8 object-contain" }), _jsx("span", { className: "hidden sm:block font-serif text-lg lg:text-xl tracking-tight text-foreground font-medium", children: BRAND.name })] }), _jsxs("div", { className: "hidden md:flex items-center gap-3", children: [_jsxs("div", { className: "relative", children: [_jsx("button", { onClick: () => setSearchOpen((prev) => !prev), className: "p-2 text-muted-foreground hover:text-foreground transition-colors", "aria-label": "Open search", children: _jsx(Search, { size: 18 }) }), searchOpen && (_jsxs("div", { className: "absolute right-0 top-full mt-3 w-[340px] rounded-[28px] border border-border bg-card p-4 shadow-2xl shadow-foreground/10", children: [_jsxs("form", { onSubmit: handleSearchSubmit, className: "flex items-center gap-2", children: [_jsx("input", { type: "search", value: searchQuery, onChange: (e) => setSearchQuery(e.target.value), placeholder: "Search architecture, research, library...", className: "w-full rounded-full border border-border bg-background px-4 py-3 text-sm text-foreground outline-none focus:border-accent" }), _jsx("button", { type: "button", onClick: () => {
-                                                                        setSearchOpen(false);
-                                                                        setSearchQuery("");
-                                                                    }, className: "p-2 text-muted-foreground hover:text-foreground transition-colors", "aria-label": "Close search", children: _jsx(X, { size: 18 }) })] }), _jsx("div", { className: "mt-4 max-h-72 overflow-y-auto pr-1", children: searchQuery.trim().length === 0 ? (_jsx("p", { className: "text-sm text-muted-foreground", children: "Type to filter projects, research, studio library, and archive." })) : filteredResults.length > 0 ? (_jsx("div", { className: "space-y-2", children: filteredResults.slice(0, 6).map((item) => (_jsxs("button", { type: "button", onClick: () => {
-                                                                        navigate(item.href);
-                                                                        setSearchOpen(false);
-                                                                        setSearchQuery("");
-                                                                    }, className: "w-full rounded-3xl border border-border bg-background px-4 py-3 text-left text-sm text-foreground transition-colors hover:bg-muted", children: [_jsx("span", { className: "block font-medium", children: item.title }), _jsxs("span", { className: "block text-xs text-muted-foreground", children: [item.subtitle, " \u2022 ", item.category] })] }, item.id))) })) : (_jsx("p", { className: "text-sm text-muted-foreground", children: "No results found." })) })] }))] }), _jsx("button", { onClick: () => setIsOpen((prev) => !prev), className: "p-2 text-foreground", "aria-label": "Toggle menu", children: _jsx(Menu, { size: 20 }) })] }), _jsxs("div", { className: "flex md:hidden items-center gap-2", children: [_jsx("button", { onClick: () => setSearchOpen((prev) => !prev), className: "p-2 text-muted-foreground hover:text-foreground transition-colors", "aria-label": "Open search", children: _jsx(Search, { size: 20 }) }), _jsx("button", { onClick: () => setIsOpen((prev) => !prev), className: "p-2 text-foreground", "aria-label": "Toggle menu", children: isOpen ? _jsx(X, { size: 24 }) : _jsx(Menu, { size: 24 }) })] })] }) }), _jsx(AnimatePresence, { children: isOpen && (_jsxs(motion.div, { initial: { opacity: 0, x: 40 }, animate: { opacity: 1, x: 0 }, exit: { opacity: 0, x: 40 }, transition: { duration: 0.35, ease: "easeOut" }, className: "fixed inset-x-0 top-16 z-[60] h-[calc(100vh-4rem)] bg-[#F8F7F4] lg:top-20 lg:h-[calc(100vh-5rem)]", children: [_jsx("button", { onClick: () => setIsOpen(false), className: "absolute right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full border border-[#211911]/10 bg-[#F8F7F4] text-[#211911] transition-opacity duration-300 hover:opacity-80 md:right-6 md:top-6", "aria-label": "Close menu", children: _jsx(X, { size: 22 }) }), _jsxs("div", { className: "grid h-full grid-cols-1 md:grid-cols-[minmax(0,62%)_minmax(0,38%)]", children: [_jsxs("div", { className: "relative hidden h-full overflow-hidden md:block", children: [_jsx(AnimatePresence, { mode: "wait", children: _jsx(motion.img, { src: featuredSection.image, alt: featuredSection.label, initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.4 }, className: "h-full w-full object-cover" }, featuredSection.id) }), _jsx("div", { className: "absolute inset-0 bg-gradient-to-r from-[#F8F7F4]/10 to-[#F8F7F4]/0" })] }), _jsx("div", { className: "flex h-full flex-col overflow-y-auto px-6 py-12 md:px-8 md:py-14 lg:px-12 lg:py-16", children: _jsx("div", { className: "flex flex-1 flex-col justify-center space-y-2 md:space-y-3", children: navigationSections.map((section) => {
-                                                    const isOpenSection = activeSection === section.id || (!activeSection && hoveredSection === section.id);
-                                                    const hasItems = Boolean(section.items?.length);
-                                                    const isSectionActive = isPathActive(section.href) ||
-                                                        (section.items?.some((item) => isPathActive(item.href)) ?? false);
-                                                    return (_jsxs("div", { className: "border-b border-[#211911]/8 pb-3 last:border-b-0", children: [hasItems ? (_jsxs("button", { type: "button", onClick: () => toggleSection(section.id), onMouseEnter: () => handleSectionMouseEnter(section.id), onMouseLeave: handleSectionMouseLeave, className: "flex w-full items-center justify-between py-2 text-left", children: [_jsx("span", { className: cn("text-[1.7rem] font-light tracking-wide transition-colors duration-300 md:text-[2rem] lg:text-[2.35rem]", isSectionActive ? "text-[#211911]" : "text-[#211911]/60"), children: section.label }), _jsx(ChevronRight, { className: cn("h-5 w-5 text-[#211911]/60 transition-transform duration-300", isOpenSection && "rotate-90") })] })) : (_jsx("button", { type: "button", onClick: () => handleItemNavigate(section.href), onMouseEnter: () => handleSectionMouseEnter(section.id), onMouseLeave: handleSectionMouseLeave, className: "flex w-full items-center justify-between py-2 text-left", children: _jsx("span", { className: cn("text-[1.7rem] font-light tracking-wide transition-colors duration-300 md:text-[2rem] lg:text-[2.35rem]", isSectionActive ? "text-[#211911]" : "text-[#211911]/60"), children: section.label }) })), _jsx(AnimatePresence, { initial: false, children: hasItems && isOpenSection && (_jsx(motion.div, { initial: { height: 0, opacity: 0 }, animate: { height: "auto", opacity: 1 }, exit: { height: 0, opacity: 0 }, transition: { duration: 0.3, ease: "easeInOut" }, className: "overflow-hidden", onMouseEnter: () => handleSectionSubmenuEnter(section.id), onMouseLeave: handleSectionSubmenuLeave, children: _jsx("div", { className: "space-y-2 pb-2 pt-2", children: section.items?.map((item) => (_jsx("button", { type: "button", onClick: () => handleItemNavigate(item.href), className: cn("block w-full py-2 pl-4 text-left text-[0.95rem] md:text-[1.05rem] lg:text-[1.15rem]", isPathActive(item.href)
-                                                                                ? "text-[#211911]"
-                                                                                : "text-[#211911]/60 hover:text-[#211911]"), children: _jsx("span", { className: "relative inline-block after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:scale-x-0 after:bg-[#211911] after:transition-transform after:duration-300 hover:after:scale-x-100", children: item.label }) }, item.href))) }) })) })] }, section.id));
-                                                }) }) })] })] })) })] }), _jsx("div", { className: "h-16 lg:h-20", "aria-hidden": "true" })] }));
+  }, [isOpen]);
+
+  return (
+    <>
+      {/* HEADER */}
+      <header className="fixed left-0 right-0 top-0 z-[70] bg-white">
+        <nav className="mx-auto w-full px-5 sm:px-6 lg:px-12">
+          <div className="flex h-16 items-center justify-between lg:h-20">
+
+            {/* LOGO */}
+            <Link
+              to="/"
+              onClick={closeMenu}
+              className="flex shrink-0 items-center gap-3 transition-opacity hover:opacity-70"
+            >
+              <img
+                src={logo}
+                alt={`${BRAND.name} logo`}
+                className="h-10 w-10 object-contain sm:h-11 sm:w-11"
+              />
+
+              <span className="font-serif text-lg font-medium tracking-tight text-black sm:text-xl">
+                {BRAND.name}
+              </span>
+            </Link>
+
+            {/* SEARCH AND MENU BUTTONS */}
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setSearchOpen(!searchOpen)}
+                className="p-2 text-black transition-opacity hover:opacity-50"
+                aria-label="Open search"
+              >
+                <Search size={21} strokeWidth={1.7} />
+              </button>
+
+              <button
+                type="button"
+                onClick={openMenu}
+                className="p-2 text-black transition-opacity hover:opacity-50"
+                aria-label="Toggle menu"
+              >
+                {isOpen ? (
+                  <X size={24} strokeWidth={1.7} />
+                ) : (
+                  <Menu size={24} strokeWidth={1.7} />
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* SEARCH PANEL */}
+          <AnimatePresence>
+            {searchOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                className="absolute left-0 right-0 top-full border-t border-gray-100 bg-white px-6 py-5 shadow-lg"
+              >
+                <form
+                  onSubmit={handleSearchSubmit}
+                  className="mx-auto flex max-w-3xl items-center gap-3"
+                >
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(event) =>
+                      setSearchQuery(event.target.value)
+                    }
+                    placeholder="Search projects, research..."
+                    className="w-full border-b border-gray-300 bg-transparent px-2 py-3 text-sm text-black outline-none focus:border-black"
+                    autoFocus
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchOpen(false);
+                      setSearchQuery("");
+                    }}
+                    aria-label="Close search"
+                  >
+                    <X size={20} />
+                  </button>
+                </form>
+
+                {searchQuery.trim() && (
+                  <div className="mx-auto mt-4 max-h-52 max-w-3xl overflow-y-auto">
+                    {filteredResults.length > 0 ? (
+                      filteredResults.slice(0, 6).map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => handleNavigate(item.href)}
+                          className="block w-full py-2 text-left text-sm text-gray-700 hover:text-[#A52A2A]"
+                        >
+                          {item.title}
+                        </button>
+                      ))
+                    ) : (
+                      <p className="py-2 text-sm text-gray-500">
+                        No results found.
+                      </p>
+                    )}
+                  </div>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </nav>
+      </header>
+
+      {/* FULL SCREEN MENU */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-[60] flex flex-col bg-white pt-16 lg:pt-20"
+          >
+            {/* CLOSE BUTTON */}
+            <button
+              type="button"
+              onClick={closeMenu}
+              className="absolute right-6 top-5 z-20 p-2 text-gray-500 transition-colors hover:text-black lg:right-10 lg:top-7"
+              aria-label="Close menu"
+            >
+              <X size={24} strokeWidth={1.6} />
+            </button>
+
+            {/* MENU CONTENT */}
+            <div className="flex-1 overflow-y-auto">
+              <div className="mx-auto grid min-h-full max-w-7xl grid-cols-1 items-start gap-10 px-7 pb-12 pt-12 sm:px-12 md:grid-cols-2 md:gap-16 lg:px-20 lg:pt-16">
+
+                {/* LEFT COLUMN */}
+                <div className="flex flex-col justify-start">
+                  <div className="w-full">
+
+                    {navigationSections.map((section) => {
+                      const isActive =
+                        activeSection === section.id;
+
+                      const isCurrentPath =
+                        section.href &&
+                        (
+                          location.pathname === section.href ||
+                          location.pathname.startsWith(
+                            `${section.href}/`
+                          )
+                        );
+
+                      return (
+                        <div
+                          key={section.id}
+                          className="py-3"
+                        >
+                          {section.direct ? (
+                            <Link
+                              to={section.href}
+                              onClick={closeMenu}
+                              className={cn(
+                                "block text-xl font-normal tracking-tight transition-colors duration-200 sm:text-2xl lg:text-[1.9rem]",
+                                isCurrentPath
+                                  ? "text-[#A52A2A]"
+                                  : "text-black hover:text-[#A52A2A]"
+                              )}
+                            >
+                              {section.label}
+                            </Link>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleSectionClick(section)
+                              }
+                              onMouseEnter={() => {
+                                if (window.innerWidth >= 768) {
+                                  setActiveSection(section.id);
+                                  setComingSoonItem("");
+                                }
+                              }}
+                              className="block w-full text-left"
+                            >
+                              <span
+                                className={cn(
+                                  "text-xl font-normal tracking-tight transition-colors duration-200 sm:text-2xl lg:text-[1.9rem]",
+                                  isActive
+                                    ? "text-[#A52A2A]"
+                                    : "text-black hover:text-[#A52A2A]"
+                                )}
+                              >
+                                {section.label}
+                              </span>
+                            </button>
+                          )}
+
+                          {/* MOBILE SUBMENU */}
+                          {section.items && (
+                            <AnimatePresence initial={false}>
+                              {isActive && (
+                                <motion.div
+                                  initial={{
+                                    height: 0,
+                                    opacity: 0,
+                                  }}
+                                  animate={{
+                                    height: "auto",
+                                    opacity: 1,
+                                  }}
+                                  exit={{
+                                    height: 0,
+                                    opacity: 0,
+                                  }}
+                                  transition={{ duration: 0.25 }}
+                                  className="overflow-hidden md:hidden"
+                                >
+                                  <div className="space-y-3 pb-2 pl-5 pt-5">
+                                    {section.items.map((item) => (
+                                      <button
+                                        key={item.label}
+                                        type="button"
+                                        onClick={() =>
+                                          handleSubmenuClick(item)
+                                        }
+                                        className={cn(
+                                          "block text-left text-sm transition-colors duration-200",
+                                          comingSoonItem === item.label
+                                            ? "text-[#A52A2A]"
+                                            : "text-gray-600 hover:text-[#A52A2A]"
+                                        )}
+                                      >
+                                        {item.label}
+                                      </button>
+                                    ))}
+
+
+                                    {comingSoonItem && (
+                                      <div className="pt-3">
+                                        <p className="text-sm font-medium text-black">
+                                          {comingSoonItem}
+                                        </p>
+                                        <p className="mt-1 text-sm text-gray-500">
+                                          Coming Soon
+                                        </p>
+                                      </div>
+                                    )}
+                                  </div>
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* RIGHT COLUMN - DESKTOP */}
+                <div className="hidden md:block md:pt-1 lg:pl-12">
+                  <AnimatePresence mode="wait">
+                    {activeSectionData?.items && (
+                      <motion.div
+                        key={activeSection}
+                        initial={{ opacity: 0, x: 10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: 10 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        <h2 className="mb-6 text-base font-medium text-black sm:text-lg">
+                          {activeSection === "projects"
+                            ? "Selected Projects"
+                            : activeSectionData.label}
+                        </h2>
+
+                        <div className="space-y-3">
+                          {activeSectionData.items.map((item) => (
+                            <button
+                              key={item.label}
+                              type="button"
+                              onClick={() =>
+                                handleSubmenuClick(item)
+                              }
+                              className={cn(
+                                "block w-fit text-left text-sm transition-colors duration-200 sm:text-base",
+                                comingSoonItem === item.label
+                                  ? "text-[#A52A2A]"
+                                  : "text-black hover:text-[#A52A2A]"
+                              )}
+                            >
+                              {item.label}
+                            </button>
+                          ))}
+                        </div>
+
+
+                        {/* COMING SOON MESSAGE */}
+                        {comingSoonItem && (
+                          <motion.div
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="mt-8"
+                          >
+                            <p className="text-sm font-medium text-black">
+                              {comingSoonItem}
+                            </p>
+                            <p className="mt-2 text-sm text-gray-500">
+                              Coming Soon
+                            </p>
+                          </motion.div>
+                        )}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </div>
+            </div>
+
+            {/* BEIGE FOOTER */}
+            <footer className="w-full bg-[#A79C73]">
+              <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-7 py-4 sm:flex-row sm:items-center sm:px-12 lg:px-20">
+
+                {/* SOCIAL LINKS */}
+                <div className="flex items-center gap-5">
+                  {socialLinks.map((item) => {
+                    const Icon = item.icon;
+
+                    return (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        target={
+                          item.label === "Email" ? "_self" : "_blank"
+                        }
+                        rel="noopener noreferrer"
+                        aria-label={item.label}
+                        className="text-black transition-opacity hover:opacity-50"
+                      >
+                        <Icon size={20} strokeWidth={2} />
+                      </a>
+                    );
+                  })}
+                </div>
+
+                {/* TERMS */}
+                <Link
+                  to="/terms"
+                  onClick={closeMenu}
+                  className="text-xs text-black transition-opacity hover:opacity-60 sm:text-sm"
+                >
+                  Terms and Conditions
+                </Link>
+              </div>
+            </footer>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* HEADER SPACING */}
+      <div className="h-16 lg:h-20" aria-hidden="true" />
+    </>
+  );
 }
+
+export default Navigation;

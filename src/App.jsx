@@ -1,44 +1,82 @@
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { useEffect, useState } from "react";
-import { Footer } from "@/components/Footer";
-import { ScrollToTop } from "./components/ScrollToTop";
+import { Routes, Route } from "react-router-dom";
+
 import Index from "./pages/Index";
-import Projects from "./pages/Projects";
-import ProjectDetail from "./pages/ProjectDetail";
 import About from "./pages/About";
-import AboutUs from "./pages/AboutUs";
-import Experience from "./pages/Experience";
-import Contact from "./pages/Contact";
+import Projects from "./pages/Projects";
+import Urbanism from "./pages/Urbanism";
+import ProjectDetail from "./pages/ProjectDetail";
 import Research from "./pages/Research";
 import Publications from "./pages/Publications";
-import Media from "./pages/Media";
-import Academic from "./pages/Academic";
+import Books from "./pages/Books";
 import StudioArchive from "./pages/StudioArchive";
 import StudioLibrary from "./pages/StudioLibrary";
-import StudioProjectManagement from "./pages/StudioProjectManagement";
 import PracticePeople from "./pages/PracticePeople";
 import PracticeAwards from "./pages/PracticeAwards";
 import PracticeContact from "./pages/PracticeContact";
+import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
-const queryClient = new QueryClient();
-const ScrollToTopButton = () => {
-    const [visible, setVisible] = useState(false);
-    useEffect(() => {
-        const toggleVisibility = () => {
-            setVisible(window.scrollY > 300);
-        };
-        toggleVisibility();
-        window.addEventListener("scroll", toggleVisibility, { passive: true });
-        return () => window.removeEventListener("scroll", toggleVisibility);
-    }, []);
-    if (!visible)
-        return null;
-    return (_jsxs("button", { type: "button", onClick: () => window.scrollTo({ top: 0, behavior: "smooth" }), className: "fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 rounded-full border border-[#A79C73]/30 bg-[#A79C73] px-4 py-2 text-sm font-medium uppercase tracking-[0.25em] text-white shadow-lg transition hover:bg-[#8f825c] md:bottom-6 md:right-6", "aria-label": "Scroll to top", children: ["Top ", _jsx("span", { children: "\u2191" })] }));
-};
-const App = () => (_jsx(QueryClientProvider, { client: queryClient, children: _jsxs(TooltipProvider, { children: [_jsx(Toaster, {}), _jsx(Sonner, {}), _jsxs(BrowserRouter, { children: [_jsx(ScrollToTop, {}), _jsxs(Routes, { children: [_jsx(Route, { path: "/", element: _jsx(Index, {}) }), _jsx(Route, { path: "/about-us", element: _jsx(AboutUs, {}) }), _jsx(Route, { path: "/about", element: _jsx(About, {}) }), _jsx(Route, { path: "/projects", element: _jsx(Projects, {}) }), _jsx(Route, { path: "/projects/architecture", element: _jsx(Projects, {}) }), _jsx(Route, { path: "/projects/urbanism", element: _jsx(Projects, {}) }), _jsx(Route, { path: "/projects/landscape", element: _jsx(Projects, {}) }), _jsx(Route, { path: "/projects/conservation", element: _jsx(Projects, {}) }), _jsx(Route, { path: "/projects/:id", element: _jsx(ProjectDetail, {}) }), _jsx(Route, { path: "/research", element: _jsx(Research, {}) }), _jsx(Route, { path: "/research/papers", element: _jsx(Research, {}) }), _jsx(Route, { path: "/research/books", element: _jsx(Research, {}) }), _jsx(Route, { path: "/research/videos", element: _jsx(Research, {}) }), _jsx(Route, { path: "/publications", element: _jsx(Publications, {}) }), _jsx(Route, { path: "/media", element: _jsx(Media, {}) }), _jsx(Route, { path: "/academic", element: _jsx(Academic, {}) }), _jsx(Route, { path: "/studio/archive", element: _jsx(StudioArchive, {}) }), _jsx(Route, { path: "/studio/communication", element: _jsx(StudioLibrary, {}) }), _jsx(Route, { path: "/studio/photography", element: _jsx(StudioLibrary, {}) }), _jsx(Route, { path: "/studio/model-making", element: _jsx(StudioLibrary, {}) }), _jsx(Route, { path: "/studio/sketches", element: _jsx(StudioLibrary, {}) }), _jsx(Route, { path: "/studio/library", element: _jsx(StudioLibrary, {}) }), _jsx(Route, { path: "/studio/project-management", element: _jsx(StudioProjectManagement, {}) }), _jsx(Route, { path: "/practice/people", element: _jsx(PracticePeople, {}) }), _jsx(Route, { path: "/practice/achievements", element: _jsx(PracticeAwards, {}) }), _jsx(Route, { path: "/practice/careers", element: _jsx(PracticePeople, {}) }), _jsx(Route, { path: "/practice/contact", element: _jsx(PracticeContact, {}) }), _jsx(Route, { path: "/experience", element: _jsx(Experience, {}) }), _jsx(Route, { path: "/contact", element: _jsx(Contact, {}) }), _jsx(Route, { path: "*", element: _jsx(NotFound, {}) })] }), _jsx(Footer, {}), _jsx(ScrollToTopButton, {})] })] }) }));
+
+import ScrollToTop from "./components/ScrollToTop";
+import { Navigation } from "./components/Navigation";
+import { Footer } from "./components/Footer";
+
+function ResearchComingSoon({ title }) {
+  return (
+    <div className="flex min-h-screen flex-col bg-white">
+      <Navigation />
+      <main className="flex flex-1 items-center justify-center px-6 py-12">
+        <div className="text-center">
+          <p className="mb-3 text-xs uppercase tracking-[0.3em] text-gray-500">
+            Research & Publications
+          </p>
+          <h1 className="font-serif text-4xl text-[#211911] sm:text-5xl">
+            {title}
+          </h1>
+          <p className="mt-5 text-base text-gray-500">Content coming soon.</p>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <ScrollToTop />
+      <Routes>
+        {/* HOME */}
+        <Route path="/" element={<Index />} />
+        <Route path="/about" element={<About />} />
+
+        {/* PROJECTS */}
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/architecture" element={<Projects />} />
+        <Route path="/projects/urbanism" element={<Urbanism />} />
+        <Route path="/projects/:id" element={<ProjectDetail />} />
+
+        {/* RESEARCH & PUBLICATIONS */}
+        <Route path="/research" element={<Research />} />
+        <Route path="/research/papers" element={<Publications />} />
+        <Route path="/research/books" element={<ResearchComingSoon title="Books" />} />
+        <Route path="/research/newsletter" element={<ResearchComingSoon title="Newsletter" />} />
+        <Route path="/research/video" element={<ResearchComingSoon title="Video" />} />
+
+        {/* STUDIO */}
+        <Route path="/studio/archive" element={<StudioArchive />} />
+        <Route path="/studio/library" element={<StudioLibrary />} />
+
+        {/* PRACTICE */}
+        <Route path="/practice/people" element={<PracticePeople />} />
+        <Route path="/practice/achievements" element={<PracticeAwards />} />
+        <Route path="/practice/careers" element={<PracticeContact />} />
+
+        {/* CONTACT */}
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
+  );
+}
+
 export default App;
