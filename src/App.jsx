@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 
 import Index from "./pages/Index";
+import PeopleProfile from "./pages/PeopleProfile";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
 import Urbanism from "./pages/Urbanism";
@@ -74,6 +75,7 @@ function App() {
         {/* CONTACT */}
         <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
+        <Route path="/people/:id" element={<PeopleProfile />} />
       </Routes>
     </>
   );

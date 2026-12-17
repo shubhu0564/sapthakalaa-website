@@ -1,56 +1,54 @@
+
+import omkarImage from "@/assets/team/omkar.png";
+import nehaImage from "@/assets/team/neha.png";
+
 export const teamMembers = [
-    {
-        id: "team-01",
-        name: "Dr. Omkar Sharma",
-        role: "Principal Architect & Founder",
-        bio: "Visionary architect with 25+ years of experience in environmental design and urban planning. Founded sapthakalaa to bridge traditional wisdom with contemporary design practices.",
-        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop",
-        expertise: ["Urban Planning", "Sustainable Design", "Heritage Conservation", "Landscape Architecture"],
-        email: "omkar@sapthakalaa.com",
-    },
-    {
-        id: "team-02",
-        name: "Priya Desai",
-        role: "Lead Urban Designer",
-        bio: "Specializes in sustainable urban development and transit-oriented design. Her work focuses on creating livable, walkable cities with strong community engagement.",
-        image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=500&fit=crop",
-        expertise: ["Urban Design", "Community Planning", "Public Spaces", "Mobility"],
-        email: "priya@sapthakalaa.com",
-    },
-    {
-        id: "team-03",
-        name: "Rajesh Patel",
-        role: "Landscape Architect",
-        bio: "Expert in ecological restoration and biodiverse landscape design. Brings nature and sustainability to urban environments through innovative green infrastructure.",
-        image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=500&fit=crop",
-        expertise: ["Landscape Design", "Ecology", "Water Management", "Biodiversity"],
-        email: "rajesh@sapthakalaa.com",
-    },
-    {
-        id: "team-04",
-        name: "Anjali Verma",
-        role: "Conservation Architect",
-        bio: "Dedicated to preserving architectural heritage while integrating modern functionality. Specializes in adaptive reuse and restoration of historical structures.",
-        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop",
-        expertise: ["Heritage Conservation", "Restoration", "Adaptive Reuse", "Historical Research"],
-        email: "anjali@sapthakalaa.com",
-    },
-    {
-        id: "team-05",
-        name: "Vikram Singh",
-        role: "Design Consultant",
-        bio: "Brings expertise in parametric design and digital fabrication. Bridges traditional architecture with cutting-edge computational design methodologies.",
-        image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=500&fit=crop",
-        expertise: ["Parametric Design", "Digital Tools", "3D Modeling", "Fabrication"],
-        email: "vikram@sapthakalaa.com",
-    },
-    {
-        id: "team-06",
-        name: "Meera Reddy",
-        role: "Project Manager",
-        bio: "Ensures seamless project execution with attention to detail and client satisfaction. Manages complex timelines and stakeholder coordination.",
-        image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=500&fit=crop",
-        expertise: ["Project Management", "Client Relations", "Documentation", "Quality Assurance"],
-        email: "meera@sapthakalaa.com",
-    },
+  {
+    id: "omkar-dawale",
+    name: "Ar. Omkar Dawale",
+    role: "Founder",
+    designation: "Founder",
+    group: "founder",
+    image: omkarImage,
+    bio: "Ar. Omkar Dawale is the founder of Sapthakalaa, working across architecture, urbanism and environmental design.",
+    expertise: [
+      "Architecture",
+      "Urbanism",
+      "Environmental Design"
+    ],
+    href: "/about"
+  },
+
+  {
+    id: "neha-gorde",
+    name: "Ar. Neha Gorde",
+    role: "Architect & Urban Designer",
+    designation: "Architect & Urban Designer",
+    group: "team",
+    image: nehaImage,
+    bio: "Neha Gorde is an architect and urban designer who graduated with a Bachelor of Architecture from Dr. Babasaheb Ambedkar Technological University (DBATU), Maharashtra. Her professional experience spans architectural projects across Mumbai, Kolhapur and other regions of Maharashtra. She completed her Master's in Urban Design from the Kamla Raheja Vidyanidhi Institute for Architecture and Environmental Studies (KRVIA), Mumbai. Her interests lie at the intersection of architecture, urbanism, culture and ecology.",
+    expertise: [
+      "Architecture",
+      "Urban Design",
+      "Culture",
+      "Ecology"
+    ]
+  },
+
+  {
+    id: "shubham-shinde",
+    name: "Eng. Shubham Shinde",
+    role: "Technology & GIS Lead",
+    designation: "Technology & GIS Lead",
+    group: "team",
+    image: "/images/shubham.png",
+    bio: "Shubham Shinde is a Computer Engineering student with an interest in Geographic Information Systems (GIS), software development, web technologies and digital innovation. At Sapthakalaa, he contributes to technology-driven solutions across architecture, urbanism and environmental design projects. His work includes interactive GIS mapping platforms, web applications, digital navigation systems and spatial data visualizations.",
+    expertise: [
+      "GIS Mapping",
+      "Web Development",
+      "React.js",
+      "JavaScript",
+      "Digital Solutions"
+    ]
+  }
 ];

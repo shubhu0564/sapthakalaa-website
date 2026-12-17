@@ -1,5 +1,33 @@
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { Mail } from "lucide-react";
+
+import { Link } from "react-router-dom";
+
 export function TeamCard({ member }) {
-    return (_jsxs("div", { className: "group rounded-lg overflow-hidden bg-white border border-border hover:border-accent hover:shadow-lg transition-all duration-300", children: [_jsx("div", { className: "aspect-square overflow-hidden bg-muted", children: _jsx("img", { src: member.image, alt: member.name, loading: "lazy", className: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" }) }), _jsxs("div", { className: "p-6 space-y-4", children: [_jsxs("div", { className: "space-y-1", children: [_jsx("h3", { className: "text-lg font-serif font-medium text-foreground", children: member.name }), _jsx("p", { className: "text-sm font-medium text-accent", children: member.role })] }), _jsx("p", { className: "text-sm text-muted-foreground leading-relaxed", children: member.bio }), _jsxs("div", { className: "flex flex-wrap gap-2 pt-4 border-t border-border", children: [member.expertise.slice(0, 3).map((skill) => (_jsx("span", { className: "inline-block px-3 py-1 bg-muted rounded-full text-xs font-medium text-muted-foreground", children: skill }, skill))), member.expertise.length > 3 && (_jsxs("span", { className: "inline-block px-3 py-1 bg-muted rounded-full text-xs font-medium text-muted-foreground", children: ["+", member.expertise.length - 3, " more"] }))] }), member.email && (_jsxs("a", { href: `mailto:${member.email}`, className: "inline-flex items-center gap-2 text-xs font-medium text-accent hover:text-foreground transition-colors mt-4", children: [_jsx(Mail, { size: 16 }), "Contact"] }))] })] }));
+  const destination = member.href || `/people/${member.id}`;
+
+  return (
+    <Link
+      to={destination}
+      className="group block min-w-0"
+      aria-label={`View ${member.name} profile`}
+    >
+      <div className="aspect-[4/4.2] w-full overflow-hidden bg-[#f1f0ed]">
+        <img
+          src={member.image}
+          alt={member.name}
+          loading="lazy"
+          className="h-full w-full object-cover grayscale transition duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
+        />
+      </div>
+
+      <div className="pt-3">
+        <h3 className="text-lg font-medium text-[#211911]">
+          {member.name}
+        </h3>
+
+        <p className="mt-1 text-sm text-gray-500">
+          {member.role}
+        </p>
+      </div>
+    </Link>
+  );
 }
